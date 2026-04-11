@@ -1,109 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Mandi Calculator</title>
-
-<script src="https://cdn.tailwindcss.com"></script>
-
-</head>
-
-<body class="bg-blue-100 min-h-screen flex items-center justify-center">
-
-<div class="bg-white p-8 rounded-xl shadow-xl w-[500px]">
-
-<h1 class="text-2xl font-bold text-center text-indigo-600 mb-6">
-KRISHNA TRADING COMPANY LABOUR & COMMISION CALCULATOR
-</h1>
-
-<div class="space-y-4">
-
-<div>
-<label class="font-medium">Weight (kg)</label>
-<input id="weight" type="number" step="0.01"
-class="w-full border p-2 rounded">
-</div>
-
-<div>
-<label class="font-medium">Rate (per 100kg)</label>
-<input id="rate" type="number" step="0.01"
-class="w-full border p-2 rounded">
-</div>
-
-<div>
-<label class="font-medium">Number of Bags</label>
-<input id="bags" type="number"
-class="w-full border p-2 rounded">
-</div>
-
-<button onclick="calculate()"
+<!DOCTYPE html>  <html lang="en">  <head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>Mandi Calculator</title>  <script src="https://cdn.tailwindcss.com"></script>  </head>  <body class="bg-blue-100 min-h-screen flex items-center justify-center">  <div class="bg-white p-8 rounded-xl shadow-xl w-[500px]">  <h1 class="text-2xl font-bold text-center text-indigo-600 mb-6">  
+KRISHNA TRADING COMPANY LABOUR & COMMISION CALCULATOR  
+</h1>  <div class="space-y-4">  <div>  
+<label class="font-medium">Weight (kg)</label>  
+<input id="weight" type="number" step="0.01"  
+class="w-full border p-2 rounded">  
+</div>  <div>  
+<label class="font-medium">Rate (per 100kg)</label>  
+<input id="rate" type="number" step="0.01"  
+class="w-full border p-2 rounded">  
+</div>  <div>  
+<label class="font-medium">Number of Bags</label>  
+<input id="bags" type="number"  
+class="w-full border p-2 rounded">  
+</div>  <button onclick="calculate()"  
 class="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700">
 Calculate
 </button>
 
-</div>
-
-<div id="results" class="mt-6 hidden">
-
-<h2 class="font-semibold text-lg mb-3">Results</h2>
-
-<div class="grid grid-cols-2 gap-2 text-sm">
-
-<div>Amount</div>
-<div id="amount"></div>
-
-<div>Labour</div>
-<div id="labour"></div>
-
-<div>Amount After Labour</div>
-<div id="afterLabour"></div>
-
-<div>Commission (2%)</div>
-<div id="commission"></div>
-
-<div class="font-bold">Final Amount</div>
-<div id="finalAmount" class="font-bold text-green-600"></div>
-
-</div>
-
-</div>
-
-</div>
-
-<script>
-
-function calculate(){
-
-let weight = parseFloat(document.getElementById("weight").value) || 0
-let rate = parseFloat(document.getElementById("rate").value) || 0
-let bags = parseFloat(document.getElementById("bags").value) || 0
-
-let ratePerKg = rate / 100
-
-let amount = weight * ratePerKg
-
-let labour = bags * 5.5
-
-let afterLabour = amount - labour
-
-let commission = amount * 0.02
-
-let finalAmount = afterLabour - commission
-
-document.getElementById("amount").innerText = "₹ " + amount.toFixed(2)
-document.getElementById("labour").innerText = "₹ " + labour.toFixed(2)
-document.getElementById("afterLabour").innerText = "₹ " + afterLabour.toFixed(2)
-document.getElementById("commission").innerText = "₹ " + commission.toFixed(2)
-document.getElementById("finalAmount").innerText = "₹ " + finalAmount.toFixed(2)
-
-document.getElementById("results").classList.remove("hidden")
-
-}
-
-</script>
-
-</body>
+</div>  <div id="results" class="mt-6 hidden">  <h2 class="font-semibold text-lg mb-3">Results</h2>  <div class="grid grid-cols-2 gap-2 text-sm">  <div>Amount</div>  
+<div id="amount"></div>  <div>Labour</div>  
+<div id="labour"></div>  <div>Amount After Labour</div>  
+<div id="afterLabour"></div>  <div>Commission (2%)</div>  
+<div id="commission"></div>  <div class="font-bold">Final Amount</div>  
+<div id="finalAmount" class="font-bold text-green-600"></div>  </div>  </div>  </div>  <script>  
+  
+// 🔹 Function to truncate (NO rounding)  
+function truncateTo2(num) {  
+  return Math.floor(num * 100) / 100  
+}  
+  
+function calculate(){  
+  
+let weight = parseFloat(document.getElementById("weight").value) || 0  
+let rate = parseFloat(document.getElementById("rate").value) || 0  
+let bags = parseFloat(document.getElementById("bags").value) || 0  
+  
+let ratePerKg = rate / 100  
+  
+// ✅ Amount (NO rounding)  
+let amount = weight * ratePerKg  
+let amountTruncated = truncateTo2(amount)  
+  
+// Normal calculations  
+let labour = bags * 5.5  
+let afterLabour = amountTruncated - labour  
+let commission = amountTruncated * 0.02  
+let finalAmount = afterLabour - commission  
+  
+// Display  
+document.getElementById("amount").innerText = "₹ " + amountTruncated.toFixed(2)  
+document.getElementById("labour").innerText = "₹ " + labour.toFixed(2)  
+document.getElementById("afterLabour").innerText = "₹ " + afterLabour.toFixed(2)  
+document.getElementById("commission").innerText = "₹ " + commission.toFixed(2)  
+document.getElementById("finalAmount").innerText = "₹ " + finalAmount.toFixed(2)  
+  
+document.getElementById("results").classList.remove("hidden")  
+  
+}  
+  
+</script>  </body>  
 </html>
